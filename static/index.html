@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Piitier · Playground</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/dashboard.css">
+  <script defer src="/i18n.js"></script>
+  <script defer src="/dashboard.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+    <symbol id="files" viewBox="0 0 24 24"><path d="M3 19V5q0-2 2-2h5l3 4h7q2 0 2 2v10q0 2-2 2H5q-2 0-2-2ZM3 10h19"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l3 2"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+    <symbol id="gear" viewBox="0 0 24 24"><path d="m10 2-.6 2.4-2.2 1.3L4.8 5 2.6 9l1.9 1.8v2.4L2.6 15l2.2 4 2.4-.7 2.2 1.3L10 22h4l.6-2.4 2.2-1.3 2.4.7 2.2-4-1.9-1.8v-2.4L21.4 9l-2.2-4-2.4.7-2.2-1.3L14 2Z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+    <symbol id="cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16q0 2 2 2h12q2 0 2-2V8zM14 2v6h6m-12 5h8m-8 4h6"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m4 0-1 14q0 1-2 1H8q-2 0-2-1L5 6m5 4v7m4-7v7"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8.5 12l2.3 2.3 4.7-5"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5q0-2-2-2H5Q3 3 3 5v8q0 2 2 2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3M3 16v3q0 2 2 2h3m8 0h3q2 0 2-2v-3M2 12h20"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="id" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16a3 3 0 0 1 6 0m3-6h5m-5 4h3"/></symbol>
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M5 21v-2a7 5 0 0 1 14 0v2"/></symbol>
+    <symbol id="bank" viewBox="0 0 24 24"><path d="m2 8 10-6 10 6zm3 3v6m4.7-6v6m4.6-6v6m4.7-6v6M2 21h20"/></symbol>
+    <symbol id="office" viewBox="0 0 24 24"><path d="M2 21h20M4 21V4q0-2 2-2h7q2 0 2 2v17m0-12h5v12M8 7h3m-3 4h3m-3 4h3"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="10" rx="1"/><rect x="14" y="3" width="7" height="6" rx="1"/><rect x="3" y="17" width="7" height="4" rx="1"/><rect x="14" y="13" width="7" height="8" rx="1"/></symbol>
+    <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="warning" viewBox="0 0 24 24"><path d="M10 4q2-3 4 0l8 14q1 3-2 3H4q-3 0-2-3ZM12 9v4m0 4h.01"/></symbol>
+    <symbol id="reload" viewBox="0 0 24 24"><path d="M20 5v6h-6m6 0a8 8 0 1 0-1.6 6"/></symbol>
+    <symbol id="split" viewBox="0 0 24 24"><path d="M12 2v20M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4M16 5h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  </svg>
+  <header>
+    <div class="bar wrap">
+      <a class="brand" href="#playground"><img src="/mark.svg" alt="">piitier<span>.</span></a>
+      <nav aria-label="Główna">
+        <a href="#dashboard"><i data-icon="grid"></i>Dashboard</a>
+        <a href="#playground"><i data-icon="code"></i>Playground</a>
+        <a href="#pliki"><i data-icon="files"></i>Pliki</a>
+        <a href="#modele"><i data-icon="layers"></i>Modele</a>
+        <a href="#historia"><i data-icon="history"></i>Historia</a>
+      </nav>
+      <div class="tools">
+        <span id="status" role="status">Łączenie…</span>
+        <button id="theme" class="icon quiet" aria-label="Zmień motyw" title="Zmień motyw"><i data-icon="moon"></i></button>
+        <button id="settings" class="icon quiet" aria-label="Ustawienia" title="Ustawienia"><i data-icon="gear"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1 id="title">Anonimizacja tekstu</h1><p id="subtitle"></p></div>
+      <div class="actions" id="config">
+        <label class="picker"><i data-icon="cpu"></i><select id="engine" aria-label="Silnik detekcji" disabled><option>Reguły Piitier</option></select><i data-icon="down"></i></label>
+        <button id="import" class="outline"><i data-icon="upload"></i>Wczytaj plik</button>
+        <input hidden type="file" id="file" accept=".txt,.md,.csv,.pdf">
+        <a id="openPlayground" class="primary" href="#playground" hidden>Playground<i data-icon="arrow"></i></a>
+      </div>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <section id="dashboard" hidden>
+      <div class="row monitor">
+        <span class="meta" id="lastUpdate" role="status">Pobieranie pomiarów…</span>
+        <div class="actions">
+          <div class="switch" role="group" aria-label="Zakres czasu">
+            <button data-window="60" aria-pressed="false">1 min</button>
+            <button data-window="300" aria-pressed="true">5 min</button>
+            <button data-window="900" aria-pressed="false">15 min</button>
+          </div>
+          <label class="picker small"><i data-icon="reload"></i><select id="interval" aria-label="Odświeżanie"><option value="2">Co 2 s</option><option value="5">Co 5 s</option><option value="15">Co 15 s</option><option value="0">Ręcznie</option></select><i data-icon="down"></i></label>
+          <button class="outline icon" id="refresh" title="Odśwież teraz" aria-label="Odśwież teraz"><i data-icon="reload"></i></button>
+        </div>
+      </div>
+      <div class="kpis">
+        <article class="card"><h2><i data-icon="doc"></i>Przepustowość</h2><strong id="rateChars">—</strong> zn./s<p id="totalChars"></p></article>
+        <article class="card"><h2><i data-icon="pulse"></i>Ruch API</h2><strong id="rateCalls">—</strong> żąd./s<p id="totalCalls"></p></article>
+        <article class="card"><h2><i data-icon="clock"></i>Średni czas</h2><strong id="latency">—</strong> ms<p>Na żądanie API</p></article>
+        <article class="card"><h2><i data-icon="warning"></i>Błędy</h2><strong id="rateErrors">—</strong> %<p id="totalErrors"></p></article>
+      </div>
+      <div class="dashGrid">
+        <article class="card graph">
+          <div class="row">
+            <h2><i data-icon="pulse"></i>Aktywność w czasie</h2>
+            <div class="switch" role="group" aria-label="Metryka wykresu">
+              <button data-metric="chars" aria-pressed="true">Zn./s</button>
+              <button data-metric="requests" aria-pressed="false">Żąd./s</button>
+              <button data-metric="rss" aria-pressed="false">RAM</button>
+            </div>
+          </div>
+          <div class="plot">
+            <div class="scale"><span id="peak"></span><span id="half"></span><span>0</span></div>
+            <svg id="chart" viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="Przebieg aktywności">
+              <defs><linearGradient id="wash" x1="0" y1="0" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".24"/><stop offset="100%" stop-color="currentColor" stop-opacity=".02"/></linearGradient></defs>
+              <path d="M0 5H600M0 75H600M0 145H600" class="gridlines"/>
+              <path id="area" fill="url(#wash)" stroke="none"/>
+              <path id="curve" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <p id="noTraffic">Oczekiwanie na dane…</p>
+          </div>
+          <div class="row axis"><span id="from"></span><span id="resolution"></span><span>Teraz</span></div>
+        </article>
+        <article class="card resources">
+          <h2><i data-icon="cpu"></i>Zasoby lokalne</h2>
+          <div class="row"><strong>RAM systemu</strong><span id="ram"></span></div>
+          <progress id="ramBar" aria-label="Wykorzystanie pamięci systemu" hidden></progress>
+          <div class="row"><span>Proces Piitier (RSS)</span><span id="rss"></span></div>
+          <div class="row"><span>Dostępna pamięć</span><span id="free"></span></div>
+          <div class="row"><strong id="activeModel">—</strong><a href="#modele">Modele<i data-icon="arrow"></i></a></div>
+        </article>
+        <article class="card">
+          <h2><i data-icon="layers"></i>Aktywność silników</h2>
+          <div id="usage" class="bars"></div>
+        </article>
+        <article class="card">
+          <h2><i data-icon="scan"></i>Wykryte dane <span class="count" id="hitTotal">0</span></h2>
+          <div id="labels" class="bars"></div>
+        </article>
+      </div>
+      <article class="card endpoints">
+        <h2><i data-icon="code"></i>Ruch według endpointów</h2>
+        <div class="scroll"><table><thead><tr><th>Endpoint</th><th>Żądania</th><th>Żąd./s</th><th>Średnia</th><th>p95</th><th>Błędy</th></tr></thead><tbody id="routes"></tbody></table></div>
+        <p class="meta">p95 z maks. 256 ostatnich żądań na endpoint. Statystyki obejmują wybrany okres od uruchomienia serwera, bez przykładu startowego.</p>
+      </article>
+    </section>
+    <section id="playground">
+      <div class="workspace">
+        <article class="card editor">
+          <div class="row heading">
+            <h2><i data-icon="doc"></i><label for="input">Tekst wejściowy</label></h2>
+            <div class="actions">
+              <label class="picker small"><select id="examples" aria-label="Wczytaj przykład"><option value="" disabled selected>Przykłady</option><option value="bank">Dane do umowy</option><option value="invoice">Faktura</option><option value="insurance">Zgłoszenie szkody</option><option value="ner">Kontakt (NER)</option></select><i data-icon="down"></i></label>
+              <button id="clear" class="icon quiet" aria-label="Wyczyść tekst" title="Wyczyść tekst"><i data-icon="trash"></i></button>
+            </div>
+          </div>
+          <textarea id="input" class="paper" spellcheck="false" autocomplete="off" placeholder="Wklej tekst lub wczytaj plik…"></textarea>
+          <div class="row bottom input-actions">
+            <span id="counter"></span>
+            <div class="actions">
+              <button id="compare" class="outline" aria-haspopup="dialog" disabled><i data-icon="split"></i><span>Porównaj</span></button>
+              <button id="run" class="primary" disabled><i data-icon="scan"></i>Anonimizuj<kbd>Ctrl ↵</kbd></button>
+            </div>
+          </div>
+        </article>
+        <article class="card editor">
+          <div class="row heading">
+            <h2><i data-icon="shield"></i>Wynik</h2>
+            <div class="switch" role="group" aria-label="Widok wyniku">
+              <button id="masked" aria-pressed="true">Maski</button><button id="marked" aria-pressed="false">Podświetlenia</button>
+            </div>
+          </div>
+          <div class="paper" id="output" tabindex="0" aria-label="Wynik anonimizacji"></div>
+          <div class="row bottom">
+            <span id="timing" role="status"></span>
+            <div class="actions">
+              <button id="copy" class="outline" disabled title="Kopiuj zamaskowany tekst"><i data-icon="icon-copy"></i>Kopiuj</button>
+              <button id="download" class="icon outline" aria-label="Pobierz zamaskowany tekst" title="Pobierz zamaskowany tekst" disabled><i data-icon="icon-download"></i></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <article class="card summary" id="summary" hidden>
+        <div class="row"><h2><i data-icon="layers"></i>Wykryte dane <span class="count" id="count"></span></h2><button class="quiet" id="details" aria-expanded="false" aria-controls="findings">Szczegóły<i data-icon="down"></i></button></div>
+        <div id="categories"></div>
+        <div id="findings" class="scroll" hidden><table><thead><tr><th>Typ danych</th><th>Pozycja</th><th>Źródło</th><th>Walidacja / pewność</th></tr></thead><tbody></tbody></table></div>
+      </article>
+    </section>
+    <section id="pliki" hidden>
+      <label id="drop" class="card"><i data-icon="upload"></i><strong>Przeciągnij pliki lub kliknij, aby je wybrać</strong><span>TXT, MD, CSV i PDF z tekstem · do 5 MiB na plik</span><input id="batch" type="file" multiple accept=".txt,.md,.csv,.pdf" aria-label="Wybierz pliki"></label>
+      <article id="queue" class="card list" hidden>
+        <div class="row">
+          <div><h2>Kolejka</h2><p id="fileModels" class="meta"></p></div>
+          <div class="actions">
+            <button class="quiet" id="reset">Wyczyść</button>
+            <button class="outline" id="downloadZip" disabled title="Pobierz gotowe wyniki i raport z porównań, bez oryginałów"><i data-icon="icon-download"></i><span>Pobierz ZIP</span></button>
+            <button class="outline" id="compareFiles"><i data-icon="split"></i>Porównaj pliki</button>
+            <button class="primary" id="process">Anonimizuj pliki</button>
+          </div>
+        </div>
+        <div id="jobs"></div>
+      </article>
+    </section>
+    <section id="modele" hidden><article class="card list" id="models"></article></section>
+    <section id="historia" hidden>
+      <article class="card list"><div class="row"><h2>Ostatnie analizy</h2><button class="quiet" id="forget"><i data-icon="trash"></i>Wyczyść historię</button></div><div id="records"></div></article>
+    </section>
+    <footer><span><i data-icon="lock"></i>Przetwarzanie lokalne · Dane nie opuszczają urządzenia</span><span id="version"></span></footer>
+  </main>
+  <dialog id="comparison" aria-labelledby="compareTitle">
+    <form method="dialog" class="row">
+      <div>
+        <h2 id="compareTitle"><i data-icon="split"></i>Porównanie modeli</h2>
+        <p id="compareFile" hidden></p>
+      </div>
+      <button class="quiet icon" aria-label="Zamknij porównanie"><i data-icon="close"></i></button>
+    </form>
+    <div class="row comparison-tools">
+      <p id="agreement"></p>
+      <div class="switch" role="group" aria-label="Widok porównania">
+        <button id="compareMasks" aria-pressed="true">Maski</button>
+        <button id="compareHighlights" aria-pressed="false">Podświetlenia</button>
+      </div>
+    </div>
+    <div class="workspace" id="panels"></div>
+    <div class="row comparison-tools">
+      <h2>Wykrycia według pozycji</h2>
+      <label><input id="onlyChanges" type="checkbox"> Tylko różnice</label>
+    </div>
+    <div id="diff" class="scroll"><table><thead><tr><th>Pozycja</th><th id="latestName"></th><th id="previousName"></th></tr></thead><tbody></tbody></table></div>
+    <p id="noDiff"></p>
+  </dialog>
+  <dialog id="preferences">
+    <form method="dialog" class="row"><h2>Ustawienia</h2><button class="quiet icon" aria-label="Zamknij"><i data-icon="close"></i></button></form>
+    <label class="row">Język<select id="language"><option value="pl" lang="pl">Polski</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option></select></label>
+    <label class="row">Motyw<select id="appearance"><option value="light">Jasny</option><option value="dark">Ciemny</option><option value="system">Systemowy</option></select></label>
+    <label class="row">Rozmiar tekstu<select id="size"><option value="normal">Standardowy</option><option value="large">Duży</option></select></label>
+    <label class="row">Historia statystyk w tej karcie<input type="checkbox" id="remember" checked></label>
+    <p>Historia nie zawiera tekstów ani nazw plików. Wyłączenie historii usuwa wcześniejsze statystyki.</p>
+    <p>Przed udostępnieniem sprawdź wynik. Reguły i modele NER mogą pominąć część danych.</p>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>
