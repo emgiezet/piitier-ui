@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-26
+
 ### Added
 
 - Apache License 2.0, the same licence as the Piitier engine.
@@ -16,5 +18,6 @@
 - Side-by-side comparison of two local Piitier checkpoints, with a downloadable HTML report.
 - Server metrics across tabs and optional per-tab history without document text or file names.
 
-[Unreleased]: https://github.com/emgiezet/piitier-ui/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/emgiezet/piitier-ui/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/emgiezet/piitier-ui/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/emgiezet/piitier-ui/releases/tag/v0.1.0
