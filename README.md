@@ -6,6 +6,7 @@
 <a href="https://github.com/emgiezet/piitier-ui/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/v/release/emgiezet/piitier-ui?logo=github"></a>
 <a href="https://github.com/emgiezet/piitier/tree/v0.1.1"><img alt="Piitier engine 0.1.1" src="https://img.shields.io/badge/piitier-0.1.1-176348"></a>
 <a href="#quick-start"><img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-blue?logo=python&logoColor=white"></a>
+<a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
 <a href="docs/GUIDE.md"><img alt="Interface languages: PL EN DE FR" src="https://img.shields.io/badge/UI-PL%20%C2%B7%20EN%20%C2%B7%20DE%20%C2%B7%20FR-176348"></a>
 </p>
 
@@ -82,5 +83,9 @@ uv run e2e/locales.py
 ```
 
 Use synthetic data for issues, screenshots and tests. See [release notes](CHANGELOG.md) for version-specific details.
+
+## License
+
+[Apache License 2.0](LICENSE), the same as the Piitier engine. See [NOTICE](NOTICE).
 
 Fonts: [Manrope](static/OFL-Manrope.txt) and [IBM Plex Mono](static/OFL-IBMPlexMono.txt), both under the SIL Open Font License 1.1.
